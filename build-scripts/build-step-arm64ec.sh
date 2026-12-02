@@ -298,6 +298,10 @@ do
       # WINE_SOCKET_POLL_FASTPATH=0 disables it
       "common/dlls_ntdll_unix_socket_c_recv_fastpath.patch"
 
+      # skip listing the directory for a missing file on case-folding filesystems, and cache
+      # filesystems that don't support xattr to skip the per-query checks
+      "common/dlls_ntdll_unix_file_c_skip_redundant_fs_queries.patch"
+
       # GetNativeSystemInfo() reports AMD64 to x64 processes (upstream c5a96a0b6c); MonoMod/MelonLoader/SMAPI
       # otherwise see ARM64 and write ARM64 detours into x64 CoreCLR code
       "arm64ec/dlls_kernelbase_memory_c_native_system_info.patch"

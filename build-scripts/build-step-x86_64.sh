@@ -300,6 +300,10 @@ do
       # WINE_SOCKET_POLL_FASTPATH=0 disables it
       "common/dlls_ntdll_unix_socket_c_recv_fastpath.patch"
 
+      # skip listing the directory for a missing file on case-folding filesystems, and cache
+      # filesystems that don't support xattr to skip the per-query checks
+      "common/dlls_ntdll_unix_file_c_skip_redundant_fs_queries.patch"
+
       # recycle private unnamed semaphores on close/create without a server round trip
       # (Unity RenderNodeQueue); WINE_SEMAPHORE_RECYCLE=0 disables it
       "common/dlls_ntdll_unix_sync_c_semaphore_recycle.patch"
