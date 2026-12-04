@@ -11,7 +11,6 @@ Usage:
 
 Options:
   --arch <x86_64|aarch64|arm64ec>   Target architecture (default: x86_64)
-  --enable-16kb-pages               Enable 16KB page size build mode
   --skip-autogen                    Do not run autogen.sh
   --skip-tools-build                Do not build wine-tools (step0)
   --skip-sysvshm                    Skip android_sysvshm build for aarch64
@@ -20,13 +19,12 @@ Options:
   --help                            Show this help
 
 Examples:
-  bash build-scripts/build-steam-targets.sh --arch x86_64 --enable-16kb-pages
+  bash build-scripts/build-steam-targets.sh --arch x86_64
   bash build-scripts/build-steam-targets.sh --arch aarch64 --output-root "$GITHUB_WORKSPACE/artifacts"
 EOF
 }
 
 ARCH="x86_64"
-ENABLE_16KB_PAGES=0
 RUN_AUTOGEN=1
 RUN_TOOLS_BUILD=1
 RUN_SYSVSHM=1
@@ -38,10 +36,6 @@ while [ "$#" -gt 0 ]; do
     --arch)
       ARCH="${2:-}"
       shift 2
-      ;;
-    --enable-16kb-pages)
-      ENABLE_16KB_PAGES=1
-      shift
       ;;
     --skip-autogen)
       RUN_AUTOGEN=0
@@ -109,16 +103,12 @@ else
 fi
 
 EXTRA_STEP_ARGS=()
-if [ "$ENABLE_16KB_PAGES" -eq 1 ]; then
-  EXTRA_STEP_ARGS+=("--enable-16kb-pages")
-fi
 
 echo "=== Steam targets build config ==="
 echo "ARCH: $ARCH"
 echo "STEP_SCRIPT: $STEP_SCRIPT"
 echo "JOBS: $JOBS"
 echo "OUTPUT_ROOT: $OUTPUT_ROOT"
-echo "ENABLE_16KB_PAGES: $ENABLE_16KB_PAGES"
 echo "RUN_AUTOGEN: $RUN_AUTOGEN"
 echo "RUN_TOOLS_BUILD: $RUN_TOOLS_BUILD"
 echo "RUN_SYSVSHM: $RUN_SYSVSHM"

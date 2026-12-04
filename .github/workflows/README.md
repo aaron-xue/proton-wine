@@ -1,7 +1,7 @@
 # Proton Wine Build Workflow
 
 `build-proton.yml` builds Proton Wine 11.0-3 for both x86_64 and aarch64 (ARM64EC)
-architectures. Single SDK 28 target with 16KB page size support (works on
+architectures. Single SDK 28 target (works on
 Android 9+ and Android 15+); there are no longer separate SDK 28/35 workflows.
 
 ## Jobs
